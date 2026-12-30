@@ -191,5 +191,14 @@
   $("crm-leak").addEventListener("change", () => { leak = $("crm-leak").checked; drawCrm(); });
   $("crm-reset").addEventListener("click", () => { answers = {}; agreed = {}; leak = false; open = 0; drawCrm(); });
 
+  // The home page links straight to the chat preview.
+  if (location.hash === "#t-desk") { const tab = $("t-desk"); tab.closest("details").open = true; tab.click();
+    // The page above can still change height as fonts and images arrive, so keep the chat in place until the visitor moves.
+    const land = () => tab.scrollIntoView({ behavior: "instant" }), keep = new ResizeObserver(land);
+    keep.observe(document.body);
+    addEventListener("load", land);
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((name) => addEventListener(name, () => keep.disconnect(), { once: true, passive: true }));
+  }
+
   drawProfile("before"); drawQuiet(); drawQuote(); drawCrm();
 })();

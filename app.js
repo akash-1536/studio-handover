@@ -13,14 +13,15 @@
   const boards = [...document.querySelectorAll("[data-pick]")];
   function pick(key) {
     const [name, note, page] = SAMPLES[key];
-    $("websites").dataset.finish = key;
+    boards[0].closest("[data-finish]").dataset.finish = key;
     boards.forEach((b) => b.setAttribute("aria-pressed", b.dataset.pick === key));
     $("wide").src = `img/site-${key}.webp`;
     $("tall").src = `img/site-${key}-phone.webp`;
     $("wide").alt = `Sample website for ${name}, a made-up studio, on a laptop screen`;
-    $("sample-name").textContent = name;
-    $("sample-note").textContent = note;
-    $("open").href = $("visit").href = page;
+    if ($("sample-name")) $("sample-name").textContent = name;
+    if ($("sample-note")) $("sample-note").textContent = note;
+    $("open").href = page;
+    if ($("visit")) $("visit").href = page;
   }
   boards.forEach((b) => b.addEventListener("click", () => pick(b.dataset.pick)));
 
@@ -99,6 +100,7 @@
     show(chat.first);
     busy(false);
   }
+  if ($("say")) {
   $("restart").addEventListener("click", restart);
   $("say").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -108,9 +110,10 @@
     say(words);
   });
   restart();
+  }
 
   // ---- The free check ----
-  $("ask").addEventListener("submit", (event) => {
+  if ($("ask")) $("ask").addEventListener("submit", (event) => {
     event.preventDefault();
     const form = new FormData(event.target);
     const needs = form.getAll("need");

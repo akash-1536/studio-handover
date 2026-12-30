@@ -1,0 +1,100 @@
+/* The services page: a swatch book, then a door into each service.
+   Without html.motion (reduced motion, or no JavaScript) the book is open and so are the doors. */
+.inside h2 { font-size: clamp(2.4rem, 5.6vw, 5.4rem); line-height: 0.98; font-weight: 700; }
+
+/* 1. The swatch book fans out into five services */
+.book { background: var(--sky); min-height: calc(100svh - var(--bar)); display: grid; grid-template-rows: auto 1fr; gap: clamp(1.5rem, 4vh, 3rem); padding-block: clamp(1.8rem, 5vh, 3.5rem); overflow: clip; }
+.hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.8rem 3rem; }
+.hero h1 { font-size: clamp(2.9rem, 7vw, 7.6rem); line-height: 0.92; font-weight: 700; letter-spacing: -0.05em; max-width: 12ch; }
+.hero p { max-width: 24ch; font-size: 1.35rem; line-height: 1.35; }
+.book nav { display: grid; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.7rem; }
+.board li { position: relative; display: grid; }
+.board li:nth-child(1) { --n: 0; z-index: 5; } .board li:nth-child(2) { --n: 1; z-index: 4; } .board li:nth-child(3) { --n: 2; z-index: 3; } .board li:nth-child(4) { --n: 3; z-index: 2; } .board li:nth-child(5) { --n: 4; z-index: 1; }
+.motion .board li { animation: fan 1.1s cubic-bezier(0.3, 1.2, 0.4, 1) 0.35s both; transform-origin: 50% 120%; }
+@keyframes fan { from { transform: translateX(calc(var(--n) * (-100% - 0.7rem))) rotate(calc((2 - var(--n)) * 3deg)); } }
+.board a { position: relative; display: grid; align-content: end; gap: 0.45rem; min-height: 25rem; padding: 1.1rem; text-decoration: none; background: var(--white); overflow: hidden; transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.3s; }
+.board a:hover, .board a:focus-visible { transform: translateY(-0.9rem) rotate(-1.2deg); box-shadow: 0 1.6rem 2.6rem #0003; }
+.board i { position: absolute; inset: 0 0 13.6rem; background-size: 16rem; }
+.board i::after { content: ""; position: absolute; top: 1rem; left: 50%; width: 1.5rem; height: 1.5rem; margin-left: -0.75rem; border-radius: 50%; background: var(--sky); box-shadow: inset 0 2px 4px #0005; } /* the ring hole */
+.board h2 { font-size: clamp(1.6rem, 2.3vw, 2.3rem); line-height: 1; letter-spacing: -0.04em; }
+.board p { font-size: 1.05rem; line-height: 1.3; min-height: 5.2em; } .board b { font-size: 1.2rem; line-height: 1.2; font-weight: 700; }
+
+.legend { display: grid; grid-template-columns: 3fr 2fr; gap: 1.6rem var(--gap); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.legend > p { font-size: 1.25rem; line-height: 1.45; max-width: 40ch; }
+
+/* 2. Five rooms, each behind its own door */
+.area { --on: #fff; }
+#found { --band: var(--leaf); --mat: var(--leaf); --swatch: url(img/kota.webp); --tex: url(img/kota.webp); --door: url(img/teak.webp); }
+#enquiries { --band: var(--turmeric); --mat: var(--ink); --on: var(--ink); --swatch: url(img/lam_mustard.webp); --tex: url(img/terrazzo.webp); --door: url(img/cane.webp); }
+#websites { --band: var(--oxide); --mat: var(--oxide); --swatch: url(img/athangudi.webp); --tex: url(img/athangudi.webp); }
+#websites[data-finish="terrazzo"] { --band: #c04f1c; --mat: #c04f1c; --tex: url(img/terrazzo.webp); }
+#websites[data-finish="walnut"] { --band: #54301f; --mat: #54301f; --tex: url(img/marble.webp); }
+#win { --band: var(--indigo); --mat: var(--indigo); --swatch: url(img/loom.webp); --tex: url(img/loom.webp); --door: url(img/teak_fluted.webp); }
+#run { --band: #54301f; --mat: #54301f; --swatch: url(img/walnut.webp); --tex: url(img/marble.webp); --door: url(img/walnut.webp); }
+.band { position: relative; overflow: clip; background: var(--band); color: var(--on); padding-block: clamp(3rem, 6vw, 5.5rem) 5.5rem; transition: background-color 0.5s; }
+.band > .floor { height: 11rem; }
+.band > .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto 1fr; gap: 1.8rem var(--gap); }
+.area-head { display: grid; gap: 1.4rem; } .area-head h2 { font-size: clamp(3rem, 7.4vw, 7.6rem); line-height: 0.92; letter-spacing: -0.05em; }
+.area-head p { max-width: 36ch; font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.4; }
+.band .try { align-self: start; } .try[open], #websites .area-head, .stage-grid { grid-column: 1 / -1; }
+.inside .try summary { list-style: none; padding: 0.95rem 1.5rem; border: 0; font-weight: 700; background: var(--turmeric); color: var(--ink); transition: background-color 0.3s; } .inside .try summary::-webkit-details-marker { display: none; }
+.inside .try summary:hover { background: var(--white); } #enquiries .try summary { background: var(--ink); color: var(--white); } #enquiries .try summary:hover { background: var(--oxide); }
+
+.doorway { position: relative; grid-column: 2; grid-row: 1 / 3; justify-self: center; align-self: end; width: min(100%, 25rem); height: min(34rem, 68vh); border: 0.9rem solid var(--white); border-bottom: 0; } #enquiries .doorway { border-color: var(--ink); }
+.doorway img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.doorway i { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--door) 0 0 / 14rem; box-shadow: inset 0 0 0 0.35rem #00000026; transform-origin: 0 50%; transform: perspective(70rem) rotateY(calc(var(--open, 1) * -112deg)); left: 0; }
+.doorway i + i { left: 50%; transform-origin: 100% 50%; transform: perspective(70rem) rotateY(calc(var(--open, 1) * 112deg)); }
+.doorway i::after { content: ""; position: absolute; right: 0.8rem; top: 46%; width: 0.6rem; height: 4rem; border-radius: 1rem; background: #e2b45a; box-shadow: 0 3px 6px #0006; } .doorway i + i::after { right: auto; left: 0.8rem; }
+/* Opening a preview walks you through the door: the doorway goes and the preview grows out of its place. */
+.try[open] + .doorway { display: none; }
+.motion .try[open] > :not(summary) { animation: through 0.7s cubic-bezier(0.2, 0.9, 0.2, 1); } @keyframes through { from { clip-path: inset(0 8% 30% 58%); } to { clip-path: inset(0); } }
+
+.stage-grid { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: start; } .inside .picker { background: none; padding: 0; } .picker h3 { font-size: 1.6rem; }
+.boards i { transition: transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1); } .boards button:hover i { transform: rotate(-8deg) scale(1.05); }
+.inside .show #wide { border: 0.7rem solid #10192f; border-bottom-width: 1.4rem; border-radius: 1rem; box-shadow: 0 2.5rem 4rem #0006; } .inside .show #tall { border: 0.4rem solid #10192f; border-radius: 1.5rem; box-shadow: 0 1.5rem 3rem #0006; }
+.inside .show figcaption { background: var(--white); color: var(--ink); font-size: 1.15rem; }
+
+/* 3. The schedule of work under each room */
+.lines.wrap { padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3.5rem, 7vw, 6.5rem); }
+.lines li { position: relative; display: grid; grid-template-columns: 4.6rem 17rem minmax(0, 1fr) 8.8rem 14rem; gap: 0.4rem 1.8rem; padding: 1.4rem 0; border-top: 2px solid var(--ink); align-items: start; }
+.lines li:first-child { border-top: 0; }
+.lines li::before { content: ""; width: 4.6rem; height: 4.6rem; background: var(--swatch) calc(var(--i, 0) * 3.1rem) calc(var(--i, 0) * 1.7rem) / 11rem; transition: transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.lines li:nth-child(2) { --i: 1; } .lines li:nth-child(3) { --i: 2; } .lines li:nth-child(4) { --i: 3; } .lines li:nth-child(5) { --i: 4; }
+.lines li:hover::before { transform: rotate(-8deg) scale(1.08); }
+.motion .lines li:not(.in)::before { transform: perspective(20rem) rotateY(-90deg); } .motion .lines li::before { transition-duration: 0.6s; transition-delay: calc(var(--i, 0) * 0.07s); } .motion .lines li:hover::before { transition-delay: 0s; }
+.lines h4 { font-size: 1.6rem; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; } .lines p { font-size: 1.15rem; line-height: 1.45; max-width: 56ch; } .lines .tag { margin-top: 0.15rem; } .lines b { font-size: 1.3rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.notice { margin-top: calc(-1 * clamp(2.5rem, 5vw, 4.5rem)); padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+.extra { background: var(--sky); --swatch: url(img/brass.webp); } .extra-grid { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+
+/* 4. Prices */
+.starts { display: grid; grid-template-columns: 6fr 5fr; margin-top: 2.6rem; }
+.starts article { padding: clamp(1.4rem, 3.4vw, 3.4rem); } .starts article::before { content: ""; height: 7rem; margin: calc(-1 * clamp(1.4rem, 3.4vw, 3.4rem)); margin-bottom: 1rem; background: url(img/athangudi.webp) 0 0 / 14rem; } .starts .second::before { background: url(img/loom.webp) 0 0 / 14rem; }
+.starts .second { background: var(--indigo); } .starts h3 { font-size: 1.7rem; font-weight: 700; } .starts dd { font-size: 1.35rem; }
+.price { font-size: clamp(2.8rem, 6vw, 5.6rem); font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; }
+.next { max-width: none; padding: clamp(1.4rem, 3.4vw, 3.4rem); background: var(--sky); font-size: 1.25rem; line-height: 1.5; } .next strong { display: block; font-size: 1.9rem; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 0.6rem; }
+.monthly { font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 700; letter-spacing: -0.04em; margin-top: clamp(3.5rem, 7vw, 6rem); }
+.plans { border-collapse: separate; border-spacing: 0.5rem 0; margin-inline: -0.5rem; width: calc(100% + 1rem); }
+.plans thead th { width: 22%; padding: 1.3rem 1.3rem 1.5rem; color: var(--white); font-weight: 600; font-size: 1.2rem; line-height: 1.3; vertical-align: bottom; } .plans thead b { display: block; font-size: clamp(2rem, 3.6vw, 3.4rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1.05; }
+.plans thead th:nth-child(2) { background: var(--leaf); } .plans thead th:nth-child(3) { background: var(--oxide); } .plans thead th:nth-child(4) { background: var(--indigo); }
+.plans tbody th, .plans tbody td { padding: 0.95rem 1.3rem; border-bottom: 2px solid var(--white); } .plans tbody th { padding-left: 0; border-color: var(--rule); font-size: 1.15rem; }
+.plans tbody td { font-weight: 700; } .plans tbody td:nth-child(2) { background: #d9e8e2; } .plans tbody td:nth-child(3) { background: #f6ddd6; } .plans tbody td:nth-child(4) { background: #dbe1f1; }
+
+#questions { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem var(--gap); } #questions .faq { margin: 0; }
+.closing { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem; } .inside .closing h2 { font-size: clamp(2.8rem, 7vw, 7.2rem); max-width: 12ch; }
+.closing .button { background: var(--turmeric); border-color: var(--turmeric); color: var(--ink); font-size: 1.3rem; padding: 1.2rem 1.9rem; } .closing .button:hover { background: var(--white); border-color: var(--white); }
+
+@media (max-width: 75rem) {
+  .lines li { grid-template-columns: 4.6rem minmax(0, 1fr) 14rem; } .lines li::before { grid-row: 1 / 3; } .lines h4 { grid-area: 1 / 2; } .lines p { grid-area: 2 / 2; } .lines .tag { grid-area: 1 / 3; } .lines b { grid-area: 2 / 3; }
+}
+@media (max-width: 62rem) {
+  .band > .wrap, .legend, .starts, .stage-grid, #questions { grid-template-columns: minmax(0, 1fr); }
+  .doorway { grid-column: 1; grid-row: auto; width: min(78%, 22rem); height: 26rem; margin-top: 1rem; }
+  .board { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; } .book { min-height: 0; }
+  .board a { min-height: 0; padding: 1rem 1rem 1rem 7.4rem; align-content: start; } .board i { inset: 0 auto 0 0; width: 6.4rem; background-size: 10rem; } .board i::after { top: 0.8rem; width: 1.1rem; height: 1.1rem; margin-left: -0.55rem; } .board p { min-height: 0; } .board h2 { font-size: 1.7rem; }
+  @keyframes fan { from { transform: translateY(calc(var(--n) * (-100% - 0.6rem))) rotate(calc((2 - var(--n)) * 1.5deg)); } }
+}
+@media (max-width: 40rem) {
+  .lines li { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0.5rem 1.1rem; } .lines li::before { width: 3.4rem; height: 3.4rem; grid-row: 1 / 5; } .lines li > * { grid-area: auto / 2 !important; }
+  .plans { min-width: 37rem; } .plans thead td { width: 9rem; } .plans thead th, .plans tbody td { padding-inline: 0.9rem; } .plans thead b { font-size: 1.75rem; } .plans tbody th { font-size: 1rem; } .starts article::before { height: 4.5rem; }
+}

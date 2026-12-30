@@ -1,0 +1,123 @@
+/* The animated home page. Without html.motion (reduced motion, or no JavaScript) everything is laid out still. */
+.home h2 { font-size: clamp(2.4rem, 5.6vw, 5.4rem); line-height: 0.98; font-weight: 700; }
+.pin { position: relative; min-height: calc(100svh - var(--bar)); overflow: clip; }
+
+/* 1. Materials become a finished home, and the home brings messages */
+.open { background: var(--turmeric); }
+.open-words { position: absolute; z-index: 0; left: clamp(1.1rem, 3vw, 2.6rem); top: 50%; transform: translateY(-50%); }
+.open h1 { font-size: clamp(3rem, 7.4vw, 8.6rem); line-height: 0.92; font-weight: 700; letter-spacing: -0.05em; }
+.open h1 span { display: block; overflow: clip; overflow-clip-margin: 0.12em; } .open h1 i { display: block; font-style: normal; white-space: nowrap; }
+.open-words > p { margin-top: 1.6rem; font-size: 1.35rem; }
+.open .button { --mat: var(--ink); } .open .button:hover { background: var(--oxide); border-color: var(--oxide); }
+.room { position: absolute; z-index: 1; inset: 0; clip-path: inset(7% 3% 7% 53%); }
+.room > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tiles { position: absolute; inset: 0; display: grid; }
+.tile { position: relative; transform-style: preserve-3d; animation: flip 0.9s cubic-bezier(0.6, 0, 0.2, 1) both; }
+.tile > i { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; background-size: 14rem; }
+.tile > i + i { transform: rotateY(180deg); }
+.tile > i + i b { position: absolute; background: url(img/kaavi-1.webp) center / cover; }
+@keyframes flip { from { transform: perspective(60rem) rotateY(0); } to { transform: perspective(60rem) rotateY(180deg); } }
+.pings li { display: none; position: absolute; z-index: 2; max-width: min(19rem, 70vw); padding: 0.9rem 1.2rem; background: var(--white); font-size: 1.2rem; font-weight: 600; line-height: 1.3; border-radius: 0 16px 16px 16px; box-shadow: 0 1rem 2.4rem #0003; }
+.pings li:nth-child(1) { display: block; right: 6%; bottom: 13%; }
+.motion .pings li { display: block; opacity: 0; transform: translateY(2.5rem) scale(0.7); transform-origin: 0 100%; transition: opacity 0.25s, transform 0.5s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.motion .pings .on { opacity: 1; transform: none; }
+.motion .pings li:nth-child(1) { right: auto; bottom: auto; left: 8%; top: 14%; }
+.pings li:nth-child(2) { left: 56%; top: 10%; background: var(--turmeric); }
+.pings li:nth-child(3) { left: 66%; top: 58%; }
+.pings li:nth-child(4) { left: 14%; top: 66%; background: var(--sky); }
+
+/* 2. The studio nobody calls */
+.why { background: var(--sky); }
+.why .pin { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.5rem, 6vw, 7rem); align-items: center; padding: 2rem clamp(1.1rem, 7vw, 7rem) 2rem clamp(1.1rem, 3vw, 2.6rem); }
+.why h2 { font-size: clamp(2rem, 5.2vw, 5.6rem); line-height: 1.02; max-width: none; text-wrap: wrap; }
+.motion #why-words span { opacity: 0.18; transition: opacity 0.3s; } .motion #why-words .on { opacity: 1; }
+.lost { width: clamp(13.5rem, 21vw, 19rem); padding: 0.9rem; background: var(--white); border: 0.5rem solid var(--ink); border-radius: 2rem; display: grid; gap: 0.45rem; font-size: 1.05rem; }
+.lost-top { border: 2px solid var(--rule); border-radius: 2rem; padding: 0.4rem 0.9rem; font-size: 0.95rem; }
+.lost-photo { height: clamp(4.5rem, 12vh, 9rem); background: url(img/flat-2.webp) center / cover; filter: grayscale(1) blur(3px) brightness(0.8); }
+.lost-name { font-size: 1.45rem; font-weight: 700; }
+.bad { position: relative; padding: 0.35rem 0.7rem; background: var(--oxide); color: var(--white); font-weight: 600; justify-self: start; }
+.motion .bad { transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1); } .motion .bad.on { transform: none; }
+
+/* 3. Three rooms, side by side */
+.space { position: relative; overflow: clip; min-height: calc(100svh - var(--bar)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: 2.5rem clamp(1.1rem, 5vw, 5rem) 2.5rem clamp(1.1rem, 3vw, 2.6rem); color: var(--white); background: var(--bg); transition: background-color 0.5s; --mat: #fff; }
+.s1 { --bg: var(--oxide); --tex: url(img/athangudi.webp); } .s1[data-finish="terrazzo"] { --bg: #c04f1c; --tex: url(img/terrazzo.webp); } .s1[data-finish="walnut"] { --bg: #54301f; --tex: url(img/marble.webp); }
+.s2 { --bg: var(--leaf); --tex: url(img/terrazzo.webp); } .s3 { --bg: var(--indigo); --tex: url(img/loom.webp); }
+.words { position: relative; z-index: 1; display: grid; gap: 1.1rem; justify-items: start; align-self: start; padding-top: clamp(1rem, 7vh, 5rem); }
+.words h3 { font-size: clamp(2.6rem, 5.4vw, 5.6rem); line-height: 0.95; font-weight: 700; letter-spacing: -0.045em; }
+.words > p:not(.cost) { font-size: 1.3rem; line-height: 1.4; max-width: 27ch; }
+.words .more { font-size: 1.1rem !important; }
+.cost { padding: 0.7rem 1.1rem; background: var(--turmeric); color: var(--ink); font-size: 1.1rem; max-width: 22rem; } .cost b { font-size: 2rem; line-height: 1.1; letter-spacing: -0.04em; margin-right: 0.2rem; }
+.picks { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.picks button { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.9rem 0.35rem 0.35rem; font: inherit; font-weight: 600; color: var(--ink); background: var(--white); border: 0; cursor: pointer; }
+.picks i { width: 2.6rem; height: 2.6rem; background-size: 7rem; transition: transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1); } .picks button:hover i { transform: rotate(-12deg) scale(1.1); } .picks [aria-pressed="true"] { background: var(--turmeric); }
+.screens { position: relative; display: block; padding: 0 6% 6% 0; } .screens img { display: block; }
+.screens #wide { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; border: 0.7rem solid #10192f; border-bottom-width: 1.4rem; border-radius: 1rem; box-shadow: 0 2.5rem 4rem #0006; }
+.screens #tall { position: absolute; right: 0; bottom: 0; width: 22%; height: auto; border: 0.4rem solid #10192f; border-radius: 1.5rem; box-shadow: 0 1.5rem 3rem #0006; }
+.screens span { position: absolute; left: 2rem; bottom: 0; padding: 0.6rem 1.1rem; background: var(--turmeric); color: var(--ink); font-weight: 600; transition: transform 0.3s; } .screens:hover span { transform: translateY(-6px); }
+.swap { animation: swap 0.6s cubic-bezier(0.2, 0.9, 0.2, 1); } @keyframes swap { from { clip-path: inset(0 100% 0 0 round 1rem); } to { clip-path: inset(0 0 0 0 round 1rem); } }
+.deck { position: relative; height: min(68vh, 36rem); }
+.deck div { position: absolute; left: 50%; bottom: 4%; width: clamp(11rem, 19vw, 17rem); margin-left: calc(clamp(11rem, 19vw, 17rem) / -2); background: var(--white); color: var(--ink); padding: 0.7rem 0.7rem 0.5rem; box-shadow: 0 1.4rem 3rem #0006; transform-origin: 50% 130%; transition: transform 0.9s cubic-bezier(0.25, 1.35, 0.4, 1); }
+.deck img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; } .deck p { font-weight: 700; font-size: 1.2rem; padding: 0.5rem 0.2rem 0.3rem; } .deck b { display: block; padding: 0.5rem 0.8rem; background: var(--turmeric); font-weight: 600; }
+.deck div:nth-child(1) { transform: rotate(-19deg); } .deck div:nth-child(2) { transform: rotate(0) translateY(-6%); } .deck div:nth-child(3) { transform: rotate(19deg); }
+.motion .space:not(.in) .deck div { transform: rotate(0) translateY(40%); }
+.talk { display: grid; gap: 0.8rem; align-content: end; max-width: 33rem; width: 100%; justify-self: center; font-size: clamp(1.1rem, 1.5vw, 1.4rem); font-weight: 600; line-height: 1.3; color: var(--ink); }
+.talk b { justify-self: center; color: var(--white); } .talk p { max-width: 82%; padding: 0.9rem 1.2rem; justify-self: start; background: var(--white); border-radius: 0 18px 18px 18px; } .talk .me { justify-self: end; background: var(--turmeric); border-radius: 18px 0 18px 18px; }
+.motion .talk p { opacity: 0; transform: translateY(1.6rem) scale(0.85); transform-origin: 0 100%; } .motion .talk .me { transform-origin: 100% 100%; }
+.motion .in .talk p { opacity: 1; transform: none; transition: opacity 0.25s, transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); transition-delay: calc(var(--n) * 0.7s + 0.2s); }
+
+/* 4. The floor plan fills in, room by room */
+.how { background: var(--white); }
+.how .pin { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1.6rem; padding-block: clamp(1.5rem, 4vh, 3rem); }
+.how-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.6rem 2rem; } .how-top h2 { max-width: none; font-size: clamp(2.2rem, 4.6vw, 4.4rem); }
+.plan { list-style: none; padding: 0; counter-reset: r; display: grid; grid-template: "a b c c" minmax(13rem, 1fr) "a e e d" minmax(13rem, 1fr) / 1fr 1.1fr 0.7fr 1fr; gap: 0.7rem; padding: 0.7rem; background: var(--ink); }
+.plan li { counter-increment: r; position: relative; background: var(--white); display: grid; align-items: end; padding: 1rem; }
+.plan li:nth-child(1) { grid-area: a; } .plan li:nth-child(2) { grid-area: b; } .plan li:nth-child(3) { grid-area: c; } .plan li:nth-child(4) { grid-area: d; } .plan li:nth-child(5) { grid-area: e; }
+.plan li::before { content: ""; position: absolute; inset: 0; background: var(--m) center / 16rem; clip-path: circle(150% at var(--door, 0 50%)); }
+.plan li:nth-child(1) { --door: 0 80%; } .plan li:nth-child(4) { --door: 50% 0; } .plan li:nth-child(5) { --door: 100% 50%; }
+.motion .plan li::before { clip-path: circle(0 at var(--door, 0 50%)); transition: clip-path 0.9s cubic-bezier(0.4, 0, 0.2, 1); } .motion .plan .on::before { clip-path: circle(150% at var(--door, 0 50%)); }
+.plan li::after { content: ""; position: absolute; z-index: 1; background: var(--white); width: 0.8rem; height: 4.5rem; } /* doorways between rooms */
+.plan li:nth-child(1)::after { left: -0.75rem; top: calc(80% - 2.25rem); } .plan li:nth-child(2)::after, .plan li:nth-child(3)::after { left: -0.75rem; top: calc(50% - 2.25rem); }
+.plan li:nth-child(4)::after { width: 4.5rem; height: 0.8rem; top: -0.75rem; left: calc(50% - 2.25rem); } .plan li:nth-child(5)::after { right: -0.75rem; top: calc(50% - 2.25rem); }
+.plan div { position: relative; justify-self: start; max-width: 19rem; padding: 0.9rem 1.2rem 1rem; background: var(--white); }
+.plan h3 { font-size: clamp(1.4rem, 2vw, 2rem); letter-spacing: -0.03em; font-weight: 700; } .plan h3::before { content: counter(r) "."; margin-right: 0.35rem; }
+.motion .plan div { opacity: 0.35; transform: translateY(0.8rem); transition: opacity 0.4s 0.25s, transform 0.5s 0.25s; } .motion .plan .on div { opacity: 1; transform: none; }
+
+/* 5. Promises are solid. Aims keep moving. */
+.sure { background: var(--turmeric); padding-block: clamp(4rem, 9vw, 8rem) clamp(3rem, 6vw, 5rem); overflow: clip; }
+.flips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; margin-top: 2.4rem; }
+.flips li { position: relative; aspect-ratio: 4 / 5; background: var(--ink); color: var(--white); display: grid; align-items: end; transform-style: preserve-3d; }
+.flips p { padding: 1.4rem; font-size: clamp(1.4rem, 2.1vw, 2.1rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; backface-visibility: hidden; }
+.flips li::before { content: ""; position: absolute; inset: 0 0 auto; height: 34%; background: var(--m) center / 15rem; backface-visibility: hidden; }
+.flips li::after { content: ""; position: absolute; inset: 0; background: var(--m) center / 15rem; transform: rotateY(180deg); backface-visibility: hidden; }
+.motion .flips li { transform: perspective(70rem) rotateY(180deg); transition: transform 1s cubic-bezier(0.5, 0, 0.2, 1); transition-delay: calc(var(--n) * 0.15s); } .motion .flips .in { transform: perspective(70rem) rotateY(0); }
+.sure .aim { margin-top: clamp(4rem, 8vw, 7rem); font-size: clamp(1.7rem, 3vw, 2.8rem); max-width: none; }
+.drift { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0 3.5rem; padding-inline: clamp(1.1rem, 3vw, 2.6rem); font-size: clamp(3rem, 8vw, 8rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1.1; color: var(--turmeric); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; }
+.motion .drift { flex-wrap: nowrap; white-space: nowrap; width: max-content; will-change: transform; }
+
+/* 6. Questions and the form */
+.ask { padding-block: clamp(4rem, 8vw, 7rem); }
+.ask-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem var(--gap); } .ask h2 { font-size: clamp(2.2rem, 4.4vw, 4rem); } .ask-grid > div:first-child p { margin-top: 1.2rem; font-size: 1.25rem; max-width: 34ch; } .ask .faq { margin: 0; }
+.motion .last #result:not(:empty) { animation: rise 0.4s; } @keyframes rise { from { opacity: 0; transform: translateY(1rem); } }
+.motion .open h1 i { animation: up 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both; } .motion .open h1 span:nth-child(2) i { animation-delay: 0.12s; } .motion .open h1 span:nth-child(3) i { animation-delay: 0.24s; } @keyframes up { from { transform: translateY(110%); } }
+
+/* Pinned scenes */
+@media (min-height: 34rem) {
+  .motion .open { height: 210vh; } .motion .why { height: 230vh; }
+  .motion .open .pin, .motion .why .pin { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); }
+}
+@media (min-width: 62rem) and (min-height: 40rem) {
+  .motion .what { height: 380vh; } .motion .how { height: 230vh; }
+  .motion .what .pin, .motion .how .pin { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); min-height: 0; }
+  .motion .track { display: flex; width: 300vw; height: 100%; will-change: transform; } .motion .space { width: 100vw; min-height: 0; height: 100%; flex: none; }
+}
+@media (max-width: 62rem) {
+  .open-words { top: 1.8rem; transform: none; } .open h1 { font-size: clamp(2.9rem, 14.2vw, 6.5rem); } .open-words > p { margin-top: 0.9rem; font-size: 1.15rem; } .open .actions { margin-top: 1rem; }
+  .room { clip-path: inset(56% 4% 4% 4%); }
+  .motion .pings li:nth-child(1) { left: 5%; top: 8%; } .pings li:nth-child(2) { left: 26%; top: 28%; } .pings li:nth-child(3) { left: 8%; top: 52%; } .pings li:nth-child(4) { left: 24%; top: 74%; }
+  .why .pin { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; padding-inline: 1.1rem; } .lost { justify-self: center; }
+  .space { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 2.5rem; padding: 3.5rem 1.1rem 4rem; min-height: 0; } .words { padding-top: 0; }
+  .deck { height: 25rem; } .floor { height: 45%; }
+  .plan { grid-template: none; grid-template-columns: minmax(0, 1fr); } .plan li { grid-area: auto !important; min-height: 11rem; --door: 50% 0 !important; } .plan li::after { left: calc(50% - 2.25rem) !important; right: auto !important; top: -0.75rem !important; width: 4.5rem; height: 0.8rem; }
+  .flips { grid-template-columns: 1fr 1fr; } .flips li { aspect-ratio: 3 / 4; } .flips p { padding: 0.9rem; font-size: 1.25rem; }
+  .ask-grid { grid-template-columns: minmax(0, 1fr); }
+}
