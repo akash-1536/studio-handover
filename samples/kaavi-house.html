@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaavi House | Sample website for a made-up interior studio</title>
+<meta name="description" content="A sample website for a made-up interior studio that works in red oxide, teak and handmade tile.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600&display=swap">
+<style>
+:root { --oxide: #8e271b; --deep: #4e120c; --lime: #f3f4f0; --gold: #e2aa45; --blue: #223a66; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.125rem/1.6 Mukta, sans-serif; color: var(--deep); background: var(--lime); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+img { display: block; width: 100%; height: auto; }
+h1, h2 { font: 400 clamp(2.2rem, 5vw, 4.2rem)/1.02 "Rozha One", serif; text-wrap: balance; }
+.sample { background: var(--deep); color: #fff; font-size: 1rem; padding: .5rem 1.25rem; text-align: center; }
+.front { background: var(--oxide) url(../img/oxide.webp) center/900px; color: var(--lime); padding-bottom: clamp(8rem, 24vw, 21rem); }
+.bar { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; padding: 1.4rem clamp(1.25rem, 5vw, 4.5rem); }
+.bar a { text-decoration: none; font-weight: 600; } .bar a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.bar a:first-child { margin-right: auto; font: 400 1.7rem/1 "Rozha One", serif; }
+h1 { font-size: clamp(3.4rem, 11vw, 11rem); line-height: .86; text-align: center; padding: clamp(1.5rem, 4vw, 3.5rem) 1rem 1.2rem; }
+.front p { text-align: center; font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.4; max-width: 34ch; margin: 0 auto; }
+.room { margin: calc(-1 * clamp(6rem, 21vw, 18.5rem)) auto 0; width: min(100% - 2.5rem, 84rem); }
+.room img { aspect-ratio: 2/1; object-fit: cover; object-position: 50% 100%; }
+.tiles { height: 9rem; background: url(../img/athangudi.webp) center/18rem; margin-top: clamp(3.5rem, 8vw, 7rem); }
+.wrap { width: min(100% - 2.5rem, 72rem); margin: 0 auto; }
+.home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-top: clamp(3rem, 7vw, 6rem); }
+.home p { margin-top: 1.2rem; max-width: 46ch; }
+dl { margin-top: 1.6rem; } dl div { display: grid; grid-template-columns: 8rem 1fr; padding: .5rem 0; border-top: 2px solid #8e271b40; } dt { font-weight: 600; } dd { margin: 0; }
+.made { padding: clamp(3.5rem, 8vw, 6.5rem) 0; } .made ul { list-style: none; padding: 0; margin-top: 2.2rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.made li::before { content: ""; display: block; aspect-ratio: 3/4; background: var(--m) center/170%; margin-bottom: .8rem; border-radius: 50% 50% 0 0 / 38% 38% 0 0; } .made b { display: block; font: 400 1.5rem/1.2 "Rozha One", serif; }
+.ask { background: var(--blue); color: #fff; padding: clamp(3rem, 7vw, 6rem) 1.25rem; text-align: center; border-top: 14px solid var(--gold); }
+.ask p { max-width: 42ch; margin: 1.1rem auto 1.8rem; } .btn { display: inline-block; background: var(--gold); color: var(--deep); font-weight: 600; padding: .8rem 1.6rem; text-decoration: none; }
+@media (max-width: 48rem) { .home { grid-template-columns: 1fr; } .made ul { grid-template-columns: 1fr 1fr; } .bar a:not(:first-child):not(:last-child) { display: none; } .room { width: 100%; } .room img { aspect-ratio: 4/5; object-position: 56% 50%; } .front { padding-bottom: 12rem; } .room { margin-top: -10.5rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<p class="sample">A sample website. The studio and the home are made up. <a href="../index.html#websites">Back to the services</a></p>
+<header class="front">
+  <nav class="bar" aria-label="Main"><a href="#top">Kaavi</a><a href="#home">The home</a><a href="#made">Materials</a><a href="#ask">Plan your home</a></nav>
+  <h1 id="top">Kaavi House</h1>
+  <p>New homes in Bangalore, built with the floors and timber you grew up with.</p>
+</header>
+<main>
+  <figure class="room"><img src="../img/kaavi-1.webp" width="1800" height="1125" alt="Living room with a red oxide floor, a patterned tile carpet, a teak daybed and sun through barred windows"></figure>
+  <section class="home wrap" id="home">
+    <div>
+      <h2>A house in Jayanagar that stays cool in April</h2>
+      <p>The family wanted their grandmother's floor and none of her dark corners. We poured red oxide through the ground floor and set handmade tile where a rug would go. The window bars throw their own pattern after lunch.</p>
+      <dl><div><dt>Size</dt><dd>1,850 sq ft, ground floor</dd></div><div><dt>Work</dt><dd>Floors, joinery, furniture, lighting</dd></div><div><dt>Time</dt><dd>14 weeks</dd></div><div><dt>Budget</dt><dd>₹18 to 21 lakh</dd></div></dl>
+    </div>
+    <img src="../img/kaavi-2.webp" width="1100" height="1300" loading="lazy" alt="Teak and cane chair on patterned tile, with striped sunlight and a courtyard door behind it">
+  </section>
+  <section class="made wrap" id="made">
+    <h2>What it's made of</h2>
+    <ul>
+      <li style="--m:url(../img/oxide.webp)"><b>Red oxide</b>Poured in place and polished with coconut oil.</li>
+      <li style="--m:url(../img/teak.webp)"><b>Teak</b>Reused beams and pillars, new joinery.</li>
+      <li style="--m:url(../img/cane.webp)"><b>Cane</b>Woven for the chairs and the daybed back.</li>
+      <li style="--m:url(../img/loom.webp)"><b>Handloom</b>Cotton covers with a woven border.</li>
+    </ul>
+  </section>
+  <div class="tiles" role="presentation" style="margin-top:0"></div>
+  <section class="ask" id="ask">
+    <h2>Got your keys, or a date for them?</h2>
+    <p>Send your floor plan and the month you want to move in. We'll tell you what it could cost before anyone visits.</p>
+    <a class="btn" href="../index.html#websites">Plan your home</a>
+  </section>
+</main>
+</body>
+</html>

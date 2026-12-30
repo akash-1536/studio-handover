@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flat Nine | Sample website for a made-up interior studio</title>
+<meta name="description" content="A sample website for a made-up interior studio that designs colourful apartments.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<style>
+:root { --green: #234c40; --sky: #a9c1c5; --must: #e2a63e; --red: #b0382b; --paper: #fbfcfa; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.125rem/1.5 Gabarito, sans-serif; color: var(--green); background: var(--paper); }
+a { color: inherit; } img, svg { display: block; width: 100%; height: auto; }
+:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
+h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: .95; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 7.4vw, 7rem); } h2 { font-size: clamp(2.1rem, 4.6vw, 4rem); }
+.sample { background: var(--green); color: #fff; font-size: 1rem; padding: .5rem 1.25rem; text-align: center; }
+.top { display: flex; gap: 2rem; align-items: center; padding: 1.1rem clamp(1.25rem, 3vw, 2.5rem); font-weight: 600; } .top a { text-decoration: none; } .top a:first-child { margin-right: auto; font-weight: 800; font-size: 1.5rem; letter-spacing: -.03em; }
+.nine { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--must); margin-left: .15em; }
+.pill { background: var(--red); color: #fff; padding: .6rem 1.15rem; border-radius: 99px; }
+.hero { display: grid; grid-template-columns: 1fr 1.55fr; gap: 1rem; padding: 0 clamp(1.25rem, 3vw, 2.5rem); }
+.say { background: var(--sky); border-radius: 28px; padding: clamp(1.5rem, 2.6vw, 2.5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; } .say h1 { font-size: clamp(2.8rem, 5vw, 5.2rem); } .say p { font-size: 1.25rem; line-height: 1.35; max-width: 26ch; }
+.shot { border-radius: 28px; overflow: hidden; min-height: 34rem; } .shot img { height: 100%; object-fit: cover; }
+.plan { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: clamp(3.5rem, 8vw, 7rem) clamp(1.25rem, 7vw, 7rem); }
+.plan p { margin: 1.1rem 0 1.6rem; max-width: 40ch; } .plan .view { border-radius: 28px; overflow: hidden; aspect-ratio: 1; } .view img { height: 100%; object-fit: cover; }
+.spots { display: flex; gap: .6rem; margin-top: 1.4rem; flex-wrap: wrap; } .spots button { font: inherit; font-weight: 600; color: inherit; padding: .6rem 1.1rem; border-radius: 99px; border: 3px solid var(--green); background: none; cursor: pointer; } .spots [aria-pressed=true] { background: var(--green); color: #fff; }
+.eye { transition: opacity .2s; opacity: .2; } .eye.on { opacity: 1; }
+.cost { background: var(--must) ; padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 7vw, 7rem); } .cost ul { list-style: none; padding: 0; margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; } .cost b { display: block; font-size: clamp(1.8rem, 3.2vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; } .cost p { margin-top: 1.6rem; }
+.end { background: url(../img/terrazzo.webp) center/30rem; padding: clamp(3.5rem, 9vw, 8rem) 1.25rem; } .end div { background: var(--paper); border-radius: 28px; padding: 2.5rem; max-width: 40rem; margin: auto; text-align: center; } .end p { margin: 1rem 0 1.5rem; } .end a { text-decoration: none; font-weight: 600; display: inline-block; }
+@media (max-width: 52rem) { .hero, .plan, .cost ul { grid-template-columns: 1fr; } .shot { min-height: 0; aspect-ratio: 4/5; } .shot img { object-position: 48% 50%; } .top a:not(:first-child):not(:last-child) { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .eye { transition: none; } }
+</style>
+</head>
+<body>
+<p class="sample">A sample website. The studio and the flat are made up. <a href="../index.html#websites">Back to the services</a></p>
+<nav class="top" aria-label="Main"><a href="#top">Flat<span class="nine">9</span></a><a href="#plan">Look around</a><a href="#cost">What it costs</a><a class="pill" href="#talk">Send your floor plan</a></nav>
+<main>
+  <section class="hero" id="top">
+    <div class="say"><h1>Your flat has the same plan as 400 others.</h1><p>It doesn't have to look like them. We design colourful homes inside Bangalore apartments.</p></div>
+    <div class="shot"><img src="../img/flat-1.webp" width="1800" height="1125" alt="Kitchen with green and pale blue cabinets, terrazzo floor, and a round table with odd chairs"></div>
+  </section>
+  <section class="plan" id="plan">
+    <div>
+      <h2>Stand somewhere else</h2>
+      <p>A 2BHK in Hennur, 1,120 sq ft. Change where you stand and the picture follows.</p>
+      <svg viewBox="0 0 440 300" role="img" aria-label="Floor plan of a two-bedroom flat">
+        <g fill="none" stroke="#234c40" stroke-width="7" stroke-linejoin="round"><path d="M5 5h430v290H5z"/><path d="M190 5v110M190 165v130M5 150h115M160 150h30M320 5v95M320 140v155M320 190h45M405 190h30"/></g>
+        <path d="M200 14h110v20H200z" fill="#234c40"/><circle cx="262" cy="150" r="24" fill="#e2a63e"/>
+        <g font-family="Gabarito" font-size="15" font-weight="600" fill="#234c40"><text x="60" y="80">Bedroom</text><text x="60" y="228">Living</text><text x="352" y="98">Bedroom</text><text x="362" y="250">Bath</text></g>
+        <g class="eye on" data-spot="0"><path d="M255 272 212 190h86z" fill="#b0382b55"/><circle cx="255" cy="272" r="9" fill="#b0382b"/></g>
+        <g class="eye" data-spot="1"><path d="M228 118 204 44h56z" fill="#b0382b55"/><circle cx="228" cy="118" r="9" fill="#b0382b"/></g>
+      </svg>
+      <div class="spots" role="group" aria-label="Choose a view"><button type="button" aria-pressed="true">From the balcony</button><button type="button" aria-pressed="false">At the counter</button></div>
+    </div>
+    <div class="view"><img id="view" src="../img/flat-1.webp" width="1100" height="1100" alt="The kitchen from the balcony door"></div>
+  </section>
+  <section class="cost" id="cost">
+    <h2>What a flat like this costs</h2>
+    <ul><li><b>₹9 to 12 lakh</b>for a 2BHK with a kitchen, wardrobes, lights and paint</li><li><b>10 weeks</b>from the day you sign off the drawings</li><li><b>5 payments</b>each one after a stage you can see and check</li></ul>
+    <p>Figures on this page are made up for the sample.</p>
+  </section>
+  <section class="end" id="talk"><div><h2>Send us your floor plan</h2><p>We'll mark three things we'd change and what each one would cost.</p><a class="pill" href="../index.html#websites">Send your floor plan</a></div></section>
+</main>
+<script>
+const views = [["../img/flat-1.webp", "The kitchen from the balcony door"], ["../img/flat-2.webp", "The counter, with terrazzo behind it and blue cabinets above"]];
+document.querySelectorAll(".spots button").forEach((button, i, all) => button.addEventListener("click", () => {
+  all.forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+  document.querySelectorAll(".eye").forEach((eye, n) => eye.classList.toggle("on", n === i));
+  const img = document.getElementById("view"); [img.src, img.alt] = views[i];
+}));
+</script>
+</body>
+</html>
