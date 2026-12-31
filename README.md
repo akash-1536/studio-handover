@@ -89,15 +89,15 @@ flowchart LR
 
 ## How working together goes
 
-```mermaid
-flowchart TD
-    F["<b>1. Free check</b><br/>One page on your website and Google profile"] --> V["<b>2. Video call</b><br/>Agree what you need"]
-    V --> S["<b>3. Start</b><br/>Pay half. Send photos of five or six homes"]
-    S --> B["<b>4. Build</b><br/>Design, with two rounds of changes"]
-    B --> H["<b>5. Handover</b><br/>Approve, pay the rest, and it's yours"]
-    H --> T["<b>6. Ads test</b><br/>30 days, with a stop point on day 20"]
-    T --> M["<b>7. Monthly care</b><br/>Only if it's worth it to you"]
-```
+| Step | What happens | You do | I do |
+|:---:|---|---|---|
+| **1** | **Free check** | Send your studio's name | Write one page on your website and Google profile |
+| **2** | **Video call** | Tell me what you need | Agree the work with you |
+| **3** | **Start** | Pay half. Send photos of five or six homes | Plan the pages |
+| **4** | **Build** | Ask for changes, two rounds | Design and build the site |
+| **5** | **Handover** | Approve it and pay the rest | Publish it. It's yours |
+| **6** | **Ads test** | Pay Meta for the ads and approve them | Run them for 30 days, with a stop point on day 20 |
+| **7** | **Monthly care** | Only if it's worth it to you | Look after the profile, enquiries and pages |
 
 The free check is yours to keep whether or not you buy anything.
 
